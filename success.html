@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed - PowerFit Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background-color: #f9f9f9;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .logo h1 {
+            color: #ff4500;
+            font-size: 28px;
+        }
+        
+        .logo p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .success-message {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .success-message h2 {
+            color: #008000;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .order-number {
+            font-size: 18px;
+            color: #ff4500;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .receipt {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .receipt-header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ff4500;
+            padding-bottom: 10px;
+        }
+        
+        .receipt-header h3 {
+            color: #ff4500;
+            font-size: 22px;
+        }
+        
+        .receipt-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .receipt-details div {
+            padding: 10px;
+        }
+        
+        .receipt-details .label {
+            font-weight: bold;
+            color: #666;
+        }
+        
+        .items-list {
+            margin-bottom: 20px;
+        }
+        
+        .items-list h4 {
+            margin-bottom: 10px;
+            color: #ff4500;
+        }
+        
+        .item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .total {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ff4500;
+            text-align: right;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 2px solid #eee;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 12px;
+            background-color: #ff4500;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #e63900;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: #ff4500;
+            border: 2px solid #ff4500;
+        }
+        
+        .btn-outline:hover {
+            background-color: #ff4500;
+            color: white;
+        }
+        
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .printable, .printable * {
+                visibility: visible;
+            }
+            .printable {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+            .actions {
+                display: none;
+            }
+        }
+        
+        .printable {
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container printable">
+        <div class="logo">
+            <h1>POWERFIT HUB</h1>
+            <p>Premium gym equipment & supplements</p>
+        </div>
+        
+        <div class="success-message">
+            <h2>Order Confirmed!</h2>
+            <p>Thank you for your order. Your order has been received and is being processed.</p>
+            <div class="order-number">Order #<span id="orderNumber">ORD-000000</span></div>
+        </div>
+        
+        <div class="receipt">
+            <div class="receipt-header">
+                <h3>ORDER RECEIPT</h3>
+                <p>Thank you for shopping with us!</p>
+            </div>
+            
+            <div class="receipt-details">
+                <div>
+                    <div class="label">Customer:</div>
+                    <div id="customerName">Your Name</div>
+                </div>
+                <div>
+                    <div class="label">Order Date:</div>
+                    <div id="orderDate">Loading...</div>
+                </div>
+                <div>
+                    <div class="label">Email:</div>
+                    <div id="customerEmail">your@email.com</div>
+                </div>
+                <div>
+                    <div class="label">Phone:</div>
+                    <div id="customerPhone">+233 ...</div>
+                </div>
+                <div>
+                    <div class="label">Payment Method:</div>
+                    <div id="paymentMethod">Cash on Delivery</div>
+                </div>
+                <div>
+                    <div class="label">Status:</div>
+                    <div id="orderStatus">Pending</div>
+                </div>
+            </div>
+            
+            <div class="items-list">
+                <h4>Order Details</h4>
+                <div id="itemsList">
+                    <div class="item">No items found</div>
+                </div>
+                <div class="total">Total: ₵<span id="totalAmount">0.00</span></div>
+            </div>
+        </div>
+        
+        <div class="actions">
+            <button class="btn" onclick="window.print()">Print Receipt</button>
+            <button class="btn btn-outline" onclick="window.location.href='product.html'">Continue Shopping</button>
+        </div>
+    </div>
+
+    <script>
+        // Get all data from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderNumber = urlParams.get('order') || 'ORD-000000';
+        const customerName = urlParams.get('Name') || 'Your Name';
+        const customerEmail = urlParams.get('Email') || 'your@email.com';
+        const customerPhone = urlParams.get('Phone') || '+233 ...';
+        const paymentMethod = urlParams.get('Payment') || 'Cash on Delivery';
+        const orderDate = urlParams.get('Date') || new Date().toLocaleString();
+        const items = urlParams.get('Items') || '';
+        const totalAmount = urlParams.get('Total') || '0.00';
+
+        // Update DOM
+        document.getElementById('orderNumber').textContent = orderNumber;
+        document.getElementById('customerName').textContent = customerName;
+        document.getElementById('customerEmail').textContent = customerEmail;
+        document.getElementById('customerPhone').textContent = customerPhone;
+        document.getElementById('paymentMethod').textContent = paymentMethod;
+        document.getElementById('orderDate').textContent = orderDate;
+        document.getElementById('totalAmount').textContent = totalAmount;
+
+        // Update items list
+        const itemsList = document.getElementById('itemsList');
+        if (items) {
+            itemsList.innerHTML = `<div class="item">${items}</div>`;
+        } else {
+            itemsList.innerHTML = '<div class="item">No items found</div>';
+        }
+
+        // Clear cart (optional)
+        localStorage.removeItem('powerfit-cart');
+        if (document.querySelector('.cart-count')) {
+            document.querySelector('.cart-count').textContent = '0';
+        }
+    </script>
+</body>
+</html>

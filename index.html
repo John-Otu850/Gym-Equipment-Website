@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PowerFit Hub - Premium Gym Equipment & Supplements</title>
+    <style>
+        /* ===== GLOBAL STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #ff4500;
+            --secondary-color: #000000;
+            --accent-color: #ffd700;
+            --light-color: #ffffff;
+            --dark-color: #1a1a1a;
+            --gray-color: #f5f5f5;
+            --text-color: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* ===== VIDEO BACKGROUND ===== */
+.video-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.video-background video {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7));
+}
+
+        /* ===== HEADER STYLES ===== */
+        header {
+            background-color: var(--secondary-color);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--light-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--light-color);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-icon {
+            margin-left: 20px;
+            color: var(--light-color);
+            font-size: 20px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .nav-icon:hover {
+            color: var(--accent-color);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light-color);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--light-color);
+            margin-top: 70px;
+            position: relative; /* Important for z-index */
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255,69,0,0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-color);
+            margin-left: 15px;
+            border-color: var(--light-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+        }
+
+        /* ===== FEATURES SECTION ===== */
+        .features {
+            padding: 80px 0;
+            background-color: var(--gray-color);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: var(--secondary-color);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--light-color);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        /* ===== PRODUCTS SECTION ===== */
+        .products {
+            padding: 80px 0;
+        }
+
+      .products-grid {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 30px;
+        padding: 10px 0;
+        scrollbar-width: thin;
+        scrollbar-color: #ddd transparent;
+        }
+
+        .product-card {
+        flex: 0 0 280px;
+        min-height: 450px;
+        display: flex;
+        flex-direction: column;
+        }
+        
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-img {
+            height: 250px;
+            background-color: var(--gray-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+            object-position: top;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 10px 0;
+        }
+
+        .product-desc {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        /* ===== CATEGORIES SECTION ===== */
+        .categories {
+            padding: 80px 0;
+            background-color: var(--secondary-color);
+            color: var(--light-color);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .category-card {
+            background-color: rgba(255,255,255,0.1);
+            padding: 40px 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: background-color 0.3s;
+        }
+
+        .category-card:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        .category-card h3 {
+            font-size: 24px;
+            margin-top: 15px;
+        }
+
+        /* ===== TESTIMONIALS SECTION ===== */
+        .testimonials {
+            padding: 80px 0;
+            background-color: var(--gray-color);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: var(--light-color);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--gray-color);
+            margin-right: 15px;
+        }
+
+        .author-info h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta {
+            padding: 100px 0;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=1200') center/cover no-repeat;
+            text-align: center;
+            color: var(--light-color);
+        }
+
+        .cta h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--light-color);
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-contact p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-contact i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            color: var(--light-color);
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-color);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* ===== RESPONSIVE STYLES ===== */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background-color: var(--secondary-color);
+                width: 250px;
+                height: calc(100vh - 70px);
+                padding: 30px;
+                transition: right 0.3s;
+                box-shadow: -5px 0 10px rgba(0,0,0,0.2);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .btn {
+                display: block;
+                width: 100%;
+                margin-bottom: 15px;
+            }
+
+            .btn-secondary {
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">POWER<span>FIT HUB</span></a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="product.html">Products</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <div class="nav-icon">🛒</div>
+                    <div class="nav-icon">👤</div>
+                    <button class="hamburger" id="hamburger">☰</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+  <!-- ===== HERO SECTION ===== -->
+<section class="hero" id="home">
+    <!-- Video background -->
+    <div class="video-background">
+        <video autoplay muted loop playsinline>
+             <source src="videos/watermarked_preview.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+    
+    <div class="container">
+        <div class="hero-content">
+            <h1>POWER YOUR FITNESS JOURNEY</h1>
+            <p>Premium Gym Equipment & Supplements for Champions. Build Strength, Boost Performance, Transform Your Body.</p>
+            <a href="#products" class="btn">SHOP NOW</a>
+            <a href="#categories" class="btn btn-secondary">EXPLORE CATEGORIES</a>
+        </div>
+    </div>
+</section>
+
+    <!-- ===== FEATURES SECTION ===== -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">WHY CHOOSE POWERFIT HUB?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Premium Quality</h3>
+                    <p>Lab-tested supplements & durable gym equipment built to last.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h3>Free Shipping</h3>
+                    <p>On all orders above $100. Fast & reliable delivery nationwide.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3>30-Day Guarantee</h3>
+                    <p>Risk-free purchase with our 30-day money-back guarantee.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📞</div>
+                    <h3>24/7 Support</h3>
+                    <p>Our expert team is always ready to help you with any queries.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRODUCTS SECTION ===== -->
+<section class="products" id="products">
+    <div class="container">
+        <h2 class="section-title">FEATURED PRODUCTS</h2>
+        <div class="products-grid">
+            <!-- Product 1: Adjustable Dumbbell Set -->
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="images/dumbbells.webp" 
+                         alt="Adjustable Dumbbell Set" 
+                         class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3>Adjustable Dumbbell Set</h3>
+                    <p class="product-desc">Premium adjustable dumbbells, perfect for home workouts.</p>
+                    <p class="product-price">¢1499.99</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <!-- Product 2: Whey Protein Isolate -->
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="images/whey1.webp" 
+                         alt="Whey Protein Isolate" 
+                         class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3>Whey Protein Isolate</h3>
+                    <p class="product-desc">Pure whey protein with 25g protein per serving.</p>
+                    <p class="product-price">¢399.99</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <!-- Product 3: Foldable Treadmill -->
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="images/treadmill1.jpg" 
+                         alt="Foldable Treadmill" 
+                         class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3>Foldable Treadmill</h3>
+                    <p class="product-desc">Space-saving treadmill with advanced features.</p>
+                    <p class="product-price">¢4999.99</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+
+            <!-- Product 4: Pre-Workout Formula -->
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="images/Pre-workout.jpg" 
+                         alt="Pre-Workout Formula" 
+                         class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3>Pre-Workout Formula</h3>
+                    <p class="product-desc">Explosive energy & focus for intense workouts.</p>
+                    <p class="product-price">¢459.99</p>
+                    <a href="#" class="btn">ADD TO CART</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- ===== CATEGORIES SECTION ===== -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title" style="color:#ffd700">SHOP BY CATEGORY</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div style="font-size:64px">🏋️‍♂️</div>
+                    <h3>Gym Equipment</h3>
+                    <p>Dumbbells, Barbells, Benches & More</p>
+                </div>
+                <div class="category-card">
+                    <div style="font-size:64px">💊</div>
+                    <h3>Supplements</h3>
+                    <p>Protein, Pre-Workout, Creatine</p>
+                </div>
+                <div class="category-card">
+                    <div style="font-size:64px">🏃‍♂️</div>
+                    <h3>Cardio Machines</h3>
+                    <p>Treadmills, Ellipticals, Bikes</p>
+                </div>
+                <div class="category-card">
+                    <div style="font-size:64px">🧘‍♀️</div>
+                    <h3>Accessories</h3>
+                    <p>Mats, Bands, Gloves & More</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS SECTION ===== -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">WHAT OUR CUSTOMERS SAY</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"PowerFit Hub transformed my home gym! The equipment is top-notch and the supplements really work. Highly recommended!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-img"></div>
+                        <div class="author-info">
+                            <h4>Mike Johnson</h4>
+                            <p>Bodybuilder & Coach</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"As a beginner, I was overwhelmed, but their customer service guided me perfectly. The whey protein is amazing!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-img"></div>
+                        <div class="author-info">
+                            <h4>Sarah Williams</h4>
+                            <p>Fitness Enthusiast</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"We supply all our gym equipment from PowerFit Hub. Great quality, competitive prices, and fast delivery. Perfect partner!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-img"></div>
+                        <div class="author-info">
+                            <h4>David Chen</h4>
+                            <p>Gym Owner</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA SECTION ===== -->
+    <section class="cta">
+        <div class="container">
+            <h2>READY TO TRANSFORM YOUR BODY?</h2>
+            <p>Join thousands of satisfied customers who have achieved their fitness goals with PowerFit Hub. Start your journey today!</p>
+            <a href="#products" class="btn">GET STARTED NOW</a>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>POWERFIT HUB</h3>
+                    <p>Premium gym equipment and supplements for fitness enthusiasts, athletes, and gym owners. Quality you can trust.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/PowerFitness9696" target="_blank">f</a>
+                        <a href="https://www.instagram.com/gym_equipments_used/" target="_blank">ig</a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3>QUICK LINKS</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="product.html">Products</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="checkout.html">Checkout</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>SHOP BY CATEGORY</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Gym Equipment</a></li>
+                        <li><a href="#">Supplements</a></li>
+                        <li><a href="#">Cardio Machines</a></li>
+                        <li><a href="#">Accessories</a></li>
+                        <li><a href="#">New Arrivals</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col footer-contact">
+                    <h3>CONTACT US</h3>
+                    <p>📍 Power Fitness<br>24 Oxford Street, Osu<br> Accra, Ghana</p>
+                    <p>📞 +233 (555) 123-4567</p>
+                    <p>📧 info@powerfithub.com</p>
+                    <p>🕒 Mon-Fri: 9AM - 8PM | Sat-Sun: 10AM - 6PM</p>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2026 PowerFit Hub. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                navLinks.classList.remove('active');
+                
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add to Cart Animation
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                if (this.textContent.includes('ADD TO CART')) {
+                    e.preventDefault();
+                    const originalText = this.textContent;
+                    this.textContent = '✓ ADDED!';
+                    this.style.backgroundColor = '#28a745';
+                    
+                    setTimeout(() => {
+                        this.textContent = originalText;
+                        this.style.backgroundColor = '';
+                    }, 2000);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

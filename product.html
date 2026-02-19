@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - PowerFit Hub</title>
+    <style>
+        /* ===== GLOBAL STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #ff4500;
+            --secondary-color: #000000;
+            --accent-color: #ffd700;
+            --light-color: #ffffff;
+            --dark-color: #1a1a1a;
+            --gray-color: #f5f5f5;
+            --text-color: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* ===== HEADER STYLES ===== */
+        header {
+            background-color: var(--secondary-color);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--light-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--light-color);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-icon {
+            margin-left: 20px;
+            color: var(--light-color);
+            font-size: 20px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .nav-icon:hover {
+            color: var(--accent-color);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light-color);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* ===== PAGE HEADER ===== */
+        .page-header {
+            background-color: var(--secondary-color);
+            color: var(--light-color);
+            padding: 120px 0 60px;
+            text-align: center;
+        }
+
+        .breadcrumb {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .breadcrumb a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb span {
+            margin: 0 5px;
+        }
+
+        .page-title {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .product-count {
+            font-size: 16px;
+            color: #ccc;
+        }
+
+        /* ===== PRODUCTS PAGE LAYOUT ===== */
+        .products-page {
+            padding: 60px 0;
+        }
+
+        .products-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* ===== PRODUCT GRID ===== */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--light-color);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .product-img {
+            height: 250px;
+            background-color: var(--gray-color);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        .product-desc {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+            min-height: 40px;
+        }
+
+        .product-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 10px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+            border: 2px solid var(--primary-color);
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255,69,0,0.3);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--light-color);
+            padding: 60px 0 20px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-contact p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-contact i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            color: var(--light-color);
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-color);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* ===== RESPONSIVE STYLES ===== */
+        @media (max-width: 1024px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background-color: var(--secondary-color);
+                width: 250px;
+                height: calc(100vh - 70px);
+                padding: 30px;
+                transition: right 0.3s;
+                box-shadow: -5px 0 10px rgba(0,0,0,0.2);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-title {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-title {
+                font-size: 28px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">POWER<span>FIT HUB</span></a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="product.html">Products</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="checkout.html">Checkout</a></li>
+
+                    
+                </ul>
+        <div class="nav-icons">
+            <div class="nav-icon" id="cartIcon">
+                <span>🛒</span>
+                <span class="cart-count">0</span>
+            </div>
+        <!-- ADD THIS LINE EXACTLY HERE -->
+        <button id="clearCartBtn" style="background: none; border: none; color: #ff4500; font-size: 14px; cursor: pointer; margin-left: 10px;">Clear Cart</button>
+        <!-- END OF ADDITION -->
+        <div class="nav-icon">👤</div>
+        <button class="hamburger" id="hamburger">☰</button>
+    </div>
+            </nav>
+        </div>
+    </header>
+
+    
+
+    <!-- ===== PAGE HEADER ===== -->
+    <section class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <span>Products</span>
+            </div>
+            <h1 class="page-title">Shop All Products</h1>
+            <p class="product-count">Showing all 12 products</p>
+        </div>
+    </section>
+
+    <!-- ===== PRODUCTS PAGE ===== -->
+    <section class="products-page">
+        <div class="container">
+            <div class="products-container">
+                <!-- ===== MAIN CONTENT ===== -->
+                <main class="main-content">
+                    <!-- ===== PRODUCT GRID ===== -->
+                    <div class="product-grid">
+                        <!-- Product 1 -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="images/dumbbell1.webp" 
+                                     alt="Adjustable Dumbbell Set">
+                            </div>
+                            <div class="product-info">
+                                <h3>Adjustable Dumbbell Set</h3>
+                                <p class="product-desc">Premium adjustable dumbbells for home workouts.</p>
+                                <p class="product-price">₵1,499.99</p>
+                                <button class="btn add-to-cart">ADD TO CART</button>
+                            </div>
+                        </div>
+
+                        <!-- Product 2 -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="images/whey1.webp" 
+                                     alt="Whey Protein Isolate">
+                            </div>
+                            <div class="product-info">
+                                <h3>Whey Protein Isolate</h3>
+                                <p class="product-desc">Pure whey protein with 25g protein per serving.</p>
+                                <p class="product-price">₵399.99</p>
+                                <button class="btn add-to-cart">ADD TO CART</button>
+                            </div>
+                        </div>
+
+                        <!-- Product 3 -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="images/treadmill1.jpg" 
+                                     alt="Foldable Treadmill">
+                            </div>
+                            <div class="product-info">
+                                <h3>Foldable Treadmill</h3>
+                                <p class="product-desc">Space-saving treadmill with advanced features.</p>
+                                <p class="product-price">₵4,999.99</p>
+                                <button class="btn add-to-cart">ADD TO CART</button>
+                            </div>
+                        </div>
+
+                        <!-- Product 4 -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="images/Pre-workout.jpg" 
+                                     alt="Pre-Workout Formula">
+                            </div>
+                            <div class="product-info">
+                                <h3>Pre-Workout Formula</h3>
+                                <p class="product-desc">Explosive energy & focus for intense workouts.</p>
+                                <p class="product-price">₵459.99</p>
+                                <button class="btn add-to-cart">ADD TO CART</button>
+                            </div>
+                        </div>
+
+                        <!-- Product 5 -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="images/resistance_band.jpg" 
+                                     alt="Resistance Bands Set">
+                            </div>
+                            <div class="product-info">
+                                <h3>Resistance Bands Set</h3>
+                                <p class="product-desc">Set of 5 resistance bands for strength training.</p>
+                                <p class="product-price">₵299.99</p>
+                                <button class="btn add-to-cart">ADD TO CART</button>
+                            </div>
+                        </div>
+
+                        <!-- Product 6 -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="images/creatine_.avif" 
+                                     alt="Creatine Monohydrate">
+                            </div>
+                            <div class="product-info">
+                                <h3>Creatine Monohydrate</h3>
+                                <p class="product-desc">Premium creatine for muscle growth and recovery.</p>
+                                <p class="product-price">₵349.99</p>
+                                <button class="btn add-to-cart">ADD TO CART</button>
+                            </div>
+                        </div>
+
+                        <!-- Product 7 -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="images/brench_.jpg" 
+                                     alt="Weight Bench">
+                            </div>
+                            <div class="product-info">
+                                <h3>Adjustable Weight Bench</h3>
+                                <p class="product-desc">Multi-position bench for versatile workouts.</p>
+                                <p class="product-price">₵1,299.99</p>
+                                <button class="btn add-to-cart">ADD TO CART</button>
+                            </div>
+                        </div>
+
+                        <!-- Product 8 -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="images/barbell.webp" 
+                                     alt="Barbell Set">
+                            </div>
+                            <div class="product-info">
+                                <h3>Olympic Barbell Set</h3>
+                                <p class="product-desc">Complete barbell set with weight plates.</p>
+                                <p class="product-price">₵2,499.99</p>
+                                <button class="btn add-to-cart">ADD TO CART</button>
+                            </div>
+                        </div>
+
+                        <!-- Product 9 -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="images/kettlebell.jpg" 
+                                     alt="kettlebell">
+                            </div>
+                            <div class="product-info">
+                                <h3>kettlebell</h3>
+                                <p class="product-desc">To build strength by adding resistance to your exercises.</p>
+                                <p class="product-price">₵1999.99</p>
+                                <button class="btn add-to-cart">ADD TO CART</button>
+                            </div>
+                        </div>
+
+                        <!-- Product 10 -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="images/mat.jpg" 
+                                     alt="Yoga Mat">
+                            </div>
+                            <div class="product-info">
+                                <h3>Premium Yoga Mat</h3>
+                                <p class="product-desc">Extra thick yoga mat with carrying strap.</p>
+                                <p class="product-price">₵189.99</p>
+                                <button class="btn add-to-cart">ADD TO CART</button>
+                            </div>
+                        </div>
+
+                        <!-- Product 11 -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="images/leg press.webp" 
+                                     alt="Mass Gainer">
+                            </div>
+                            <div class="product-info">
+                                <h3>Leg Press Machine</h3>
+                                <p class="product-desc">The leg press machine helps strengthen and build the muscles in your legs.</p>
+                                <p class="product-price">₵5499.99</p>
+                                <button class="btn add-to-cart">ADD TO CART</button>
+                            </div>
+                        </div>
+
+                        <!-- Product 12 -->
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="images/bike.jpg" 
+                                     alt="Exercise Bike">
+                            </div>
+                            <div class="product-info">
+                                <h3>Stationary Exercise Bike</h3>
+                                <p class="product-desc">Compact exercise bike for cardio workouts.</p>
+                                <p class="product-price">₵3,299.99</p>
+                                <button class="btn add-to-cart">ADD TO CART</button>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+   <!-- ===== FOOTER ===== -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>POWERFIT HUB</h3>
+                    <p>Premium gym equipment and supplements for fitness enthusiasts, athletes, and gym owners. Quality you can trust.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/PowerFitness9696" target="_blank">f</a>
+                        <a href="https://www.instagram.com/gym_equipments_used/" target="_blank">ig</a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3>QUICK LINKS</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="product.html">Products</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="checkout.html">Checkout</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>SHOP BY CATEGORY</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Gym Equipment</a></li>
+                        <li><a href="#">Supplements</a></li>
+                        <li><a href="#">Cardio Machines</a></li>
+                        <li><a href="#">Accessories</a></li>
+                        <li><a href="#">New Arrivals</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col footer-contact">
+                    <h3>CONTACT US</h3>
+                    <p>📍 Power Fitness<br>24 Oxford Street, Osu<br> Accra, Ghana</p>
+                    <p>📞 +233 (555) 123-4567</p>
+                    <p>📧 info@powerfithub.com</p>
+                    <p>🕒 Mon-Fri: 9AM - 8PM | Sat-Sun: 10AM - 6PM</p>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2026 PowerFit Hub. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        const cartIcon = document.getElementById('cartIcon');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Cart functionality
+        // Cart functionality with localStorage (FIXED)
+        // Load cart from localStorage on page load
+        let cart = JSON.parse(localStorage.getItem('powerfit-cart')) || [];
+        document.querySelector('.cart-count').textContent = cart.length;
+
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                // Get product details
+                const productCard = this.closest('.product-card');
+                const productName = productCard.querySelector('h3').textContent;
+                const productPrice = parseFloat(productCard.querySelector('.product-price').textContent.replace('₵', '').replace(',', ''));
+                
+                // Add to cart
+                cart.push({
+                    name: productName,
+                    price: productPrice,
+                    quantity: 1
+                });
+                
+                // ✅ CRITICAL FIX: Save to localStorage
+                localStorage.setItem('powerfit-cart', JSON.stringify(cart));
+                
+                // Update cart count
+                document.querySelector('.cart-count').textContent = cart.length;
+                
+                // Show animation
+                const originalText = this.textContent;
+                this.textContent = '✓ ADDED!';
+                this.style.backgroundColor = '#28a745';
+                
+                setTimeout(() => {
+                    this.textContent = originalText;
+                    this.style.backgroundColor = '';
+                }, 2000);
+            });
+        });
+
+        // Cart icon click handler (redirects to checkout)
+        cartIcon.addEventListener('click', function(e) {
+            e.stopPropagation();
+            if (cart.length > 0) {
+                window.location.href = 'checkout.html'; // ✅ Redirects to checkout
+            } else {
+                alert('Your cart is empty!');
+            }
+        });
+
+        // Cart icon click
+        cartIcon.addEventListener('click', function(e) {
+            e.stopPropagation();
+            alert('Cart will open here in the next step. Current cart count: ' + cart.length);
+        });
+
+        // Close cart when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!cartIcon.contains(e.target) && e.target !== cartIcon) {
+                // Cart will close here in the next step
+            }
+        });
+
+        // Clear cart functionality
+document.getElementById('clearCartBtn').addEventListener('click', function(e) {
+    e.stopPropagation();
+    
+    // Clear localStorage
+    localStorage.removeItem('powerfit-cart');
+    
+    // Reset cart
+    cart = [];
+    
+    // Update UI
+    document.querySelector('.cart-count').textContent = '0';
+    alert('Cart cleared!');
+});
+    </script>
+</body>
+</html>
